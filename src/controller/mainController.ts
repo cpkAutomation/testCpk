@@ -1,6 +1,9 @@
-//arquivos internos
+//arquivos externos
 import type { Response, Request } from 'express'
+
+//arquivos internos
 import { getIO } from '../socket/socket'
+import { getDados } from '../helper/dados'
 
 
 
@@ -8,6 +11,19 @@ import { getIO } from '../socket/socket'
 export const home = (req: Request, res: Response) => {
     try {
 
+        const limites = {
+            temp: { min: 15, max: 30 },
+            umid: { min: 20, max: 80 },
+            press: { min: 800, max: 980 }
+        }
+
+
+        const dados = getDados()
+        //
+        const condicoes = {
+            ...dados,
+            timeStamp: new Date().toLocaleString()
+        }
 
         //socket 
         const io = getIO()
@@ -17,8 +33,15 @@ export const home = (req: Request, res: Response) => {
         io.on('connection', (socket: any) => {
             console.log('usuario conectado')
 
-            socket.on('btnOlaMundo', () => {
-                console.log('ola mundo')
+            socket.on('atualizaCondicões', () => {
+                const newData = getDados()
+                const data = {
+                    ...newData,
+                    timeStamp: new Date().toLocaleString()
+                }
+
+                socket.emit('atualizaDados', data)
+
             })
 
             socket.on('disconnect', () => {
@@ -28,10 +51,13 @@ export const home = (req: Request, res: Response) => {
         })
 
 
-        res.render('main/home')
+        res.render('main/home', {
+            condicoes
+        })
 
 
     } catch (error) {
         console.error('erro ao apresentar essa pagina', error)
     }
 }
+

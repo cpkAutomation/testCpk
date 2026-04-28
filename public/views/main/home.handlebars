@@ -1,1 +1,52 @@
-<button id="olaMundo">meu botao ta aqui</button>
+<div class="container">
+    <h1>CONDIÇÕES AMBIENTAIS</h1>
+
+    <div class="dados-ambientais">
+        <div class="campo">
+            <div class="campo-label">
+                <i>⎈</i>
+                <span>Temperatura</span>
+            </div>
+            <div class="campo-valor">
+                <div id="temperatura">
+                    {{condicoes.temp}}
+                </div>
+                <span class="unidade">°C</span>
+            </div>
+        </div>
+
+        <div class="campo">
+            <div class="campo-label">
+                <i>⎇</i>
+                <span>Umidade Relativa</span>
+            </div>
+            <div class="campo-valor">
+                <div id="umidade">
+                    {{condicoes.umid}}
+                </div>
+                <span class="unidade">%</span>
+            </div>
+        </div>
+
+        <div class="campo">
+            <div class="campo-label">
+                <i>⎈</i>
+                <span>Pressão Atmosférica</span>
+            </div>
+            <div class="campo-valor">
+                <div id="pressao">
+                    {{condicoes.press}}
+                </div>
+                <span class="unidade">hPa</span>
+            </div>
+        </div>
+    </div>
+
+    <button id="btnAtualizar">
+        ATUALIZAR LEITURAS
+    </button>
+
+    <div class="atualizacao">
+        Última leitura: <span id="timestamp">{condicoes.timeStamp}</span>
+    </div>
+</div>
