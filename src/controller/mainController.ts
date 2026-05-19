@@ -17,9 +17,8 @@ export const home = (req: Request, res: Response) => {
             press: { min: 800, max: 980 }
         }
 
-
+        //dados Iniciais
         const dados = getDados()
-        //
         const condicoes = {
             ...dados,
             timeStamp: new Date().toLocaleString()
@@ -31,7 +30,6 @@ export const home = (req: Request, res: Response) => {
             io.removeAllListeners("connection");
         }
         io.on('connection', (socket: any) => {
-            console.log('usuario conectado')
 
             socket.on('atualizaCondicões', () => {
                 const newData = getDados()
